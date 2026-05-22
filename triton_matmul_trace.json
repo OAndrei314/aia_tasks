@@ -1,0 +1,200 @@
+
+{
+  "schemaVersion": 1,
+  "deviceProperties": [
+  ],
+  "trace_id": "269BF7429E14474D9628AE0B59E23A06",
+  "record_shapes": 1,
+  "traceEvents": [
+  {
+    "ph": "X", "cat": "user_annotation", "name": "triton_tiled_BLOCK64", "pid": 16768, "tid": 17476,
+    "ts": 4328456752837.472, "dur": 248.699,
+    "args": {
+      "External id": 513,"Record function id": 0, "Ev Idx": 0
+    }
+  },
+  {
+    "ph": "X", "cat": "cpu_op", "name": "aten::empty", "pid": 16768, "tid": 17476,
+    "ts": 4328456752903.972, "dur": 22.299,
+    "args": {
+      "External id": 514,"Record function id": 0, "Input type": ["ScalarList", "Scalar", "", "", "Scalar", ""], "Ev Idx": 1, "Input Dims": [[], [], [], [], [], []], "Input Strides": [[], [], [], [], [], []], "Concrete Inputs": ["[2048, 2048]", "6", "", "", "False", ""]
+    }
+  },
+  {
+    "ph": "X", "cat": "user_annotation", "name": "triton_tiled_BLOCK64", "pid": 16768, "tid": 17476,
+    "ts": 4328456753117.671, "dur": 93.099,
+    "args": {
+      "External id": 515,"Record function id": 0, "Ev Idx": 2
+    }
+  },
+  {
+    "ph": "X", "cat": "cpu_op", "name": "aten::empty", "pid": 16768, "tid": 17476,
+    "ts": 4328456753139.670, "dur": 5.600,
+    "args": {
+      "External id": 516,"Record function id": 0, "Input type": ["ScalarList", "Scalar", "", "", "Scalar", ""], "Ev Idx": 3, "Input Dims": [[], [], [], [], [], []], "Input Strides": [[], [], [], [], [], []], "Concrete Inputs": ["[2048, 2048]", "6", "", "", "False", ""]
+    }
+  },
+  {
+    "ph": "X", "cat": "user_annotation", "name": "triton_tiled_BLOCK64", "pid": 16768, "tid": 17476,
+    "ts": 4328456753237.570, "dur": 143.899,
+    "args": {
+      "External id": 517,"Record function id": 0, "Ev Idx": 4
+    }
+  },
+  {
+    "ph": "X", "cat": "cpu_op", "name": "aten::empty", "pid": 16768, "tid": 17476,
+    "ts": 4328456753258.370, "dur": 4.900,
+    "args": {
+      "External id": 518,"Record function id": 0, "Input type": ["ScalarList", "Scalar", "", "", "Scalar", ""], "Ev Idx": 5, "Input Dims": [[], [], [], [], [], []], "Input Strides": [[], [], [], [], [], []], "Concrete Inputs": ["[2048, 2048]", "6", "", "", "False", ""]
+    }
+  },
+  {
+    "ph": "X", "cat": "user_annotation", "name": "triton_tiled_BLOCK64", "pid": 16768, "tid": 17476,
+    "ts": 4328456753407.369, "dur": 82.700,
+    "args": {
+      "External id": 519,"Record function id": 0, "Ev Idx": 6
+    }
+  },
+  {
+    "ph": "X", "cat": "cpu_op", "name": "aten::empty", "pid": 16768, "tid": 17476,
+    "ts": 4328456753427.569, "dur": 5.000,
+    "args": {
+      "External id": 520,"Record function id": 0, "Input type": ["ScalarList", "Scalar", "", "", "Scalar", ""], "Ev Idx": 7, "Input Dims": [[], [], [], [], [], []], "Input Strides": [[], [], [], [], [], []], "Concrete Inputs": ["[2048, 2048]", "6", "", "", "False", ""]
+    }
+  },
+  {
+    "ph": "X", "cat": "user_annotation", "name": "triton_tiled_BLOCK64", "pid": 16768, "tid": 17476,
+    "ts": 4328456753520.169, "dur": 85.499,
+    "args": {
+      "External id": 521,"Record function id": 0, "Ev Idx": 8
+    }
+  },
+  {
+    "ph": "X", "cat": "cpu_op", "name": "aten::empty", "pid": 16768, "tid": 17476,
+    "ts": 4328456753540.369, "dur": 4.500,
+    "args": {
+      "External id": 522,"Record function id": 0, "Input type": ["ScalarList", "Scalar", "", "", "Scalar", ""], "Ev Idx": 9, "Input Dims": [[], [], [], [], [], []], "Input Strides": [[], [], [], [], [], []], "Concrete Inputs": ["[2048, 2048]", "6", "", "", "False", ""]
+    }
+  },
+  {
+    "ph": "X", "cat": "user_annotation", "name": "triton_tiled_BLOCK64", "pid": 16768, "tid": 17476,
+    "ts": 4328456753638.268, "dur": 87.700,
+    "args": {
+      "External id": 523,"Record function id": 0, "Ev Idx": 10
+    }
+  },
+  {
+    "ph": "X", "cat": "cpu_op", "name": "aten::empty", "pid": 16768, "tid": 17476,
+    "ts": 4328456753658.668, "dur": 4.500,
+    "args": {
+      "External id": 524,"Record function id": 0, "Input type": ["ScalarList", "Scalar", "", "", "Scalar", ""], "Ev Idx": 11, "Input Dims": [[], [], [], [], [], []], "Input Strides": [[], [], [], [], [], []], "Concrete Inputs": ["[2048, 2048]", "6", "", "", "False", ""]
+    }
+  },
+  {
+    "ph": "X", "cat": "user_annotation", "name": "triton_tiled_BLOCK64", "pid": 16768, "tid": 17476,
+    "ts": 4328456753754.868, "dur": 301.999,
+    "args": {
+      "External id": 525,"Record function id": 0, "Ev Idx": 12
+    }
+  },
+  {
+    "ph": "X", "cat": "cpu_op", "name": "aten::empty", "pid": 16768, "tid": 17476,
+    "ts": 4328456753776.268, "dur": 4.600,
+    "args": {
+      "External id": 526,"Record function id": 0, "Input type": ["ScalarList", "Scalar", "", "", "Scalar", ""], "Ev Idx": 13, "Input Dims": [[], [], [], [], [], []], "Input Strides": [[], [], [], [], [], []], "Concrete Inputs": ["[2048, 2048]", "6", "", "", "False", ""]
+    }
+  },
+  {
+    "ph": "X", "cat": "user_annotation", "name": "triton_tiled_BLOCK64", "pid": 16768, "tid": 17476,
+    "ts": 4328456754118.966, "dur": 141.600,
+    "args": {
+      "External id": 527,"Record function id": 0, "Ev Idx": 14
+    }
+  },
+  {
+    "ph": "X", "cat": "cpu_op", "name": "aten::empty", "pid": 16768, "tid": 17476,
+    "ts": 4328456754154.166, "dur": 7.400,
+    "args": {
+      "External id": 528,"Record function id": 0, "Input type": ["ScalarList", "Scalar", "", "", "Scalar", ""], "Ev Idx": 15, "Input Dims": [[], [], [], [], [], []], "Input Strides": [[], [], [], [], [], []], "Concrete Inputs": ["[2048, 2048]", "6", "", "", "False", ""]
+    }
+  },
+  {
+    "ph": "X", "cat": "user_annotation", "name": "triton_tiled_BLOCK64", "pid": 16768, "tid": 17476,
+    "ts": 4328456754308.365, "dur": 103.300,
+    "args": {
+      "External id": 529,"Record function id": 0, "Ev Idx": 16
+    }
+  },
+  {
+    "ph": "X", "cat": "cpu_op", "name": "aten::empty", "pid": 16768, "tid": 17476,
+    "ts": 4328456754334.165, "dur": 5.900,
+    "args": {
+      "External id": 530,"Record function id": 0, "Input type": ["ScalarList", "Scalar", "", "", "Scalar", ""], "Ev Idx": 17, "Input Dims": [[], [], [], [], [], []], "Input Strides": [[], [], [], [], [], []], "Concrete Inputs": ["[2048, 2048]", "6", "", "", "False", ""]
+    }
+  },
+  {
+    "ph": "X", "cat": "user_annotation", "name": "triton_tiled_BLOCK64", "pid": 16768, "tid": 17476,
+    "ts": 4328456754443.665, "dur": 90.099,
+    "args": {
+      "External id": 531,"Record function id": 0, "Ev Idx": 18
+    }
+  },
+  {
+    "ph": "X", "cat": "cpu_op", "name": "aten::empty", "pid": 16768, "tid": 17476,
+    "ts": 4328456754465.865, "dur": 4.300,
+    "args": {
+      "External id": 532,"Record function id": 0, "Input type": ["ScalarList", "Scalar", "", "", "Scalar", ""], "Ev Idx": 19, "Input Dims": [[], [], [], [], [], []], "Input Strides": [[], [], [], [], [], []], "Concrete Inputs": ["[2048, 2048]", "6", "", "", "False", ""]
+    }
+  },
+  {
+    "name": "thread_name", "ph": "M", "ts": 4328456752529.200, "pid": 16768, "tid": 17476,
+    "args": {
+      "name": "thread 17476 ()"
+    }
+  },
+  {
+    "name": "thread_sort_index", "ph": "M", "ts": 4328456752529.200, "pid": 16768, "tid": 17476,
+    "args": {
+      "sort_index": 17476
+    }
+  },
+  {
+    "name": "thread_name", "ph": "M", "ts": 4328456752529.200, "pid": 16768, "tid": 17476,
+    "args": {
+      "name": "thread 17476 ()"
+    }
+  },
+  {
+    "name": "thread_sort_index", "ph": "M", "ts": 4328456752529.200, "pid": 16768, "tid": 17476,
+    "args": {
+      "sort_index": 17476
+    }
+  },
+  {
+    "ph": "X", "cat": "Trace", "ts": 4328456752441.700, "dur": 92530.400,
+    "pid": "Spans", "tid": "PyTorch Profiler",
+    "name": "PyTorch Profiler (0)",
+    "args": {
+      "Op count": 0
+    }
+  },
+  {
+    "name": "process_sort_index", "ph": "M", "ts": 4328456752441.700,
+    "pid": "Spans", "tid": 0,
+    "args": {
+      "sort_index": 536870912
+    }
+  },
+  {
+    "name": "Iteration Start: PyTorch Profiler", "ph": "i", "s": "g",
+    "pid": "Traces", "tid": "Trace PyTorch Profiler", "ts": 4328456752441.700
+  },
+  {
+    "name": "Record Window End", "ph": "i", "s": "g",
+    "pid": "", "tid": "", "ts": 4328456845297.300
+  }
+  ],
+  "traceName": "./triton_matmul_trace.json",
+  "displayTimeUnit": "ms",
+  "baseTimeNanoseconds": 1775078550000000000
+}

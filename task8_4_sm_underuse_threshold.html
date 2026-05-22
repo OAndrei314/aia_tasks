@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task 8.4 - When N Under-Uses SMs</title>
+  <style>
+    :root {
+      --ink: #1f2933;
+      --muted: #5c6975;
+      --paper: #f3efe6;
+      --panel: #fffaf1;
+      --line: #d8cdb9;
+      --active: #1f7a5a;
+      --idle: #d8d1c4;
+      --warn: #bf4e30;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(140deg, rgba(191,78,48,.12), transparent 34%),
+        linear-gradient(320deg, rgba(31,122,90,.16), transparent 38%),
+        var(--paper);
+    }
+
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 44px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 3.8rem);
+      letter-spacing: 0;
+      line-height: 1;
+    }
+
+    .lead {
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 820px;
+      margin: 0 0 22px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 18px 45px rgba(31, 41, 51, .08);
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--active);
+    }
+
+    .stats {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .formula {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #1f2933;
+      color: #fffaf1;
+      font-family: Consolas, "Courier New", monospace;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+
+    .sm-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 8px;
+    }
+
+    .sm {
+      aspect-ratio: 1;
+      border-radius: 5px;
+      border: 1px solid rgba(31,41,51,.12);
+      background: var(--idle);
+      transition: background .25s ease, transform .25s ease;
+    }
+
+    .sm.active {
+      background: var(--active);
+      animation: breathe 1.6s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .status {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: rgba(31,122,90,.12);
+      border: 1px solid rgba(31,122,90,.25);
+      font-weight: 700;
+    }
+
+    .status.warn {
+      background: rgba(191,78,48,.12);
+      border-color: rgba(191,78,48,.3);
+    }
+
+    @media (max-width: 880px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>When Small N Under-Uses the GPU</h1>
+    <p class="lead">Task 8.4: with <code>BLOCK=64</code>, each Triton program computes one output tile. The RTX 3080 Ti has 80 SMs, so fewer than 80 programs means some SMs have no tile to run.</p>
+
+    <section class="layout">
+      <article class="panel">
+        <label for="nSlider">Matrix size N</label>
+        <input id="nSlider" type="range" min="64" max="1024" step="64" value="512">
+        <div class="stats">
+          <div class="stat"><span>N</span><strong id="nOut">512</strong></div>
+          <div class="stat"><span>tiles per side</span><strong id="sideOut">8</strong></div>
+          <div class="stat"><span>programs launched</span><strong id="programOut">64</strong></div>
+          <div class="stat"><span>SMs available</span><strong>80</strong></div>
+        </div>
+        <div class="formula">programs = ceil(N / 64)^2
+need programs >= 80
+first enough size: N = 576</div>
+        <div id="status" class="status warn">Under-uses SMs</div>
+      </article>
+
+      <article class="panel">
+        <div id="grid" class="sm-grid" aria-label="80 SM utilization grid"></div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const SM_COUNT = 80;
+    const BLOCK = 64;
+    const grid = document.getElementById("grid");
+    const slider = document.getElementById("nSlider");
+    const nOut = document.getElementById("nOut");
+    const sideOut = document.getElementById("sideOut");
+    const programOut = document.getElementById("programOut");
+    const status = document.getElementById("status");
+
+    for (let i = 0; i < SM_COUNT; i += 1) {
+      const cell = document.createElement("div");
+      cell.className = "sm";
+      grid.appendChild(cell);
+    }
+
+    function update() {
+      const n = Number(slider.value);
+      const side = Math.ceil(n / BLOCK);
+      const programs = side * side;
+      nOut.textContent = n;
+      sideOut.textContent = side;
+      programOut.textContent = programs;
+
+      [...grid.children].forEach((cell, idx) => {
+        cell.classList.toggle("active", idx < Math.min(programs, SM_COUNT));
+      });
+
+      if (programs >= SM_COUNT) {
+        status.textContent = "Enough programs to cover all SMs";
+        status.classList.remove("warn");
+      } else {
+        status.textContent = "Under-uses SMs";
+        status.classList.add("warn");
+      }
+    }
+
+    slider.addEventListener("input", update);
+    update();
+  </script>
+</body>
+</html>

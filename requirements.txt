@@ -1,0 +1,12 @@
+# Core lab dependencies
+# Use Python 3.12 or 3.13 for this lab setup.
+# Install torch separately with the CUDA wheel matching your driver, e.g.
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+# This file lists the rest.
+
+triton>=3.0.0; platform_system != "Windows"
+triton-windows>=3.0.0; platform_system == "Windows"
+torchprofile
+jupyterlab
+matplotlib
+pandas

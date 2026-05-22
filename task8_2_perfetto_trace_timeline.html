@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task 8.2 - Reading the Perfetto Trace</title>
+  <style>
+    :root {
+      --ink: #14213d;
+      --muted: #526173;
+      --paper: #f6f2e8;
+      --line: #d7cdb8;
+      --cpu: #2f80ed;
+      --gpu: #d1495b;
+      --gap: #b8c0ca;
+      --panel: #fffaf0;
+      --accent: #1f7a5a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(120deg, rgba(31, 122, 90, 0.12), transparent 34%),
+        linear-gradient(240deg, rgba(209, 73, 91, 0.12), transparent 30%),
+        var(--paper);
+    }
+
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 42px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    p { line-height: 1.55; }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .answer {
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      background: rgba(255, 250, 240, 0.78);
+    }
+
+    .timeline {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      box-shadow: 0 18px 45px rgba(20, 33, 61, 0.08);
+    }
+
+    .track {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 14px;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .label {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .lane {
+      position: relative;
+      height: 54px;
+      border-radius: 6px;
+      background:
+        repeating-linear-gradient(90deg, #efe6d4 0 1px, transparent 1px 8%),
+        #fbf4e7;
+      overflow: hidden;
+      border: 1px solid #eadfca;
+    }
+
+    .bar {
+      position: absolute;
+      top: 13px;
+      height: 28px;
+      border-radius: 4px;
+      transform-origin: left;
+      animation: pulse 2.8s ease-in-out infinite;
+    }
+
+    .cpu { background: var(--cpu); opacity: 0.88; }
+    .gpu { background: var(--gpu); box-shadow: 0 0 0 1px rgba(0,0,0,0.06) inset; }
+    .empty {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-left: 2px dashed var(--gap);
+      opacity: 0.6;
+    }
+
+    @keyframes pulse {
+      0%, 100% { filter: saturate(1); transform: scaleY(1); }
+      50% { filter: saturate(1.28); transform: scaleY(1.12); }
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 22px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .notes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .note {
+      background: rgba(255, 250, 240, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .note strong { display: block; margin-bottom: 6px; }
+
+    @media (max-width: 780px) {
+      header, .notes { grid-template-columns: 1fr; }
+      .track { grid-template-columns: 1fr; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <section>
+        <h1>Reading the Perfetto Timeline</h1>
+        <p class="lead">Task 8.2: the trace shows CPU launch regions and GPU kernel regions. The important question is whether the GPU bars dominate or whether gaps/CPU work dominate.</p>
+      </section>
+      <section class="answer">
+        <strong>Answer:</strong>
+        <p>In Perfetto, look for 10 repeated <code>simple_tiled_matmul_kernel</code> or <code>triton_tiled_BLOCK64</code> blocks. If these GPU blocks are long and close together, the loop is dominated by GPU compute, with small CPU launch overhead.</p>
+      </section>
+    </header>
+
+    <section class="timeline" aria-label="Animated trace timeline">
+      <div class="track">
+        <div class="label">CPU</div>
+        <div class="lane">
+          <span class="bar cpu" style="left: 3%; width: 4%; animation-delay: 0s;"></span>
+          <span class="bar cpu" style="left: 13%; width: 4%; animation-delay: .12s;"></span>
+          <span class="bar cpu" style="left: 23%; width: 4%; animation-delay: .24s;"></span>
+          <span class="bar cpu" style="left: 33%; width: 4%; animation-delay: .36s;"></span>
+          <span class="bar cpu" style="left: 43%; width: 4%; animation-delay: .48s;"></span>
+          <span class="bar cpu" style="left: 53%; width: 4%; animation-delay: .60s;"></span>
+          <span class="bar cpu" style="left: 63%; width: 4%; animation-delay: .72s;"></span>
+          <span class="bar cpu" style="left: 73%; width: 4%; animation-delay: .84s;"></span>
+          <span class="bar cpu" style="left: 83%; width: 4%; animation-delay: .96s;"></span>
+          <span class="bar cpu" style="left: 93%; width: 4%; animation-delay: 1.08s;"></span>
+        </div>
+      </div>
+
+      <div class="track">
+        <div class="label">GPU</div>
+        <div class="lane">
+          <span class="bar gpu" style="left: 4%; width: 8%; animation-delay: 0s;"></span>
+          <span class="bar gpu" style="left: 14%; width: 8%; animation-delay: .12s;"></span>
+          <span class="bar gpu" style="left: 24%; width: 8%; animation-delay: .24s;"></span>
+          <span class="bar gpu" style="left: 34%; width: 8%; animation-delay: .36s;"></span>
+          <span class="bar gpu" style="left: 44%; width: 8%; animation-delay: .48s;"></span>
+          <span class="bar gpu" style="left: 54%; width: 8%; animation-delay: .60s;"></span>
+          <span class="bar gpu" style="left: 64%; width: 8%; animation-delay: .72s;"></span>
+          <span class="bar gpu" style="left: 74%; width: 8%; animation-delay: .84s;"></span>
+          <span class="bar gpu" style="left: 84%; width: 8%; animation-delay: .96s;"></span>
+          <span class="bar gpu" style="left: 94%; width: 5%; animation-delay: 1.08s;"></span>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="chip"><span class="swatch" style="background: var(--cpu);"></span>CPU: launch and Python/PyTorch wrapper</span>
+        <span class="chip"><span class="swatch" style="background: var(--gpu);"></span>GPU: tiled Triton kernel</span>
+      </div>
+    </section>
+
+    <section class="notes">
+      <article class="note">
+        <strong>Count the blocks</strong>
+        The loop runs 10 iterations, so expect 10 GPU kernel blocks.
+      </article>
+      <article class="note">
+        <strong>Compare lengths</strong>
+        Long GPU bars and short CPU bars mean GPU compute dominates.
+      </article>
+      <article class="note">
+        <strong>Watch for gaps</strong>
+        Large blank spaces between GPU bars indicate CPU overhead or synchronization.
+      </article>
+    </section>
+  </main>
+</body>
+</html>
